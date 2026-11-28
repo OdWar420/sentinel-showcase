@@ -1,0 +1,358 @@
+{
+  "collected_at": "2026-11-27T23:55:05+00:00",
+  "items": {
+    "gatekeeper-win": {
+      "head_commit": "9c648e98b52efa8f7e768ae5eb0e770677467d8f",
+      "branch": "main",
+      "commits": 239,
+      "first_commit_date": "2026-11-07",
+      "rust_lines_hand_written": 68101,
+      "rust_lines_including_generated": 142308,
+      "rust_files_hand_written": 154,
+      "rust_tests": 233,
+      "commits_per_iso_week": {
+        "2026-W45": 133,
+        "2026-W46": 106
+      },
+      "method": "lines = physical lines of git-tracked .rs files at head_commit, generated tables (files headed 'GENERATED ... Do not edit') excluded; tests = #[test] / #[tokio::test] attributes"
+    },
+    "ue5afp-modular": {
+      "head_commit": "a352d9070cfe2b0af660b78025687081ba8f0493",
+      "branch": "main",
+      "commits": 341,
+      "first_commit_date": "2026-11-16",
+      "rust_lines": 158449,
+      "rust_files": 439,
+      "rust_tests": 1171,
+      "commits_per_iso_week": {
+        "2026-W47": 112,
+        "2026-W48": 229
+      },
+      "ci_runs": {
+        "total": 257,
+        "success": 189,
+        "failure": 36,
+        "cancelled": 27
+      },
+      "ci_runs_per_day": {
+        "2026-11-16": {
+          "success": 16,
+          "failure": 2,
+          "other": 0
+        },
+        "2026-11-17": {
+          "success": 41,
+          "failure": 3,
+          "other": 0
+        },
+        "2026-11-18": {
+          "success": 30,
+          "failure": 12,
+          "other": 1
+        },
+        "2026-11-23": {
+          "success": 15,
+          "failure": 1,
+          "other": 0
+        },
+        "2026-11-24": {
+          "success": 23,
+          "failure": 5,
+          "other": 2
+        },
+        "2026-11-25": {
+          "success": 32,
+          "failure": 2,
+          "other": 10
+        },
+        "2026-11-26": {
+          "success": 26,
+          "failure": 6,
+          "other": 3
+        },
+        "2026-11-27": {
+          "success": 10,
+          "failure": 5,
+          "other": 12
+        }
+      },
+      "ci_first_run_date": "2026-11-16",
+      "method": "same line/test rules as gatekeeper-win (no generated tables found); CI counts from the GitHub Actions API"
+    },
+    "ue5afp-prototype": {
+      "head_commit": "b5566603924116a2581d75096849e2fcc45a5e6d",
+      "branch": "g1/phase0",
+      "commits": 1072,
+      "first_commit_date": "2026-05-17",
+      "commits_per_iso_week": {
+        "2026-W20": 13,
+        "2026-W21": 29,
+        "2026-W22": 15,
+        "2026-W23": 63,
+        "2026-W24": 124,
+        "2026-W25": 85,
+        "2026-W26": 108,
+        "2026-W27": 230,
+        "2026-W28": 53,
+        "2026-W29": 7,
+        "2026-W30": 2,
+        "2026-W39": 95,
+        "2026-W40": 1,
+        "2026-W41": 1,
+        "2026-W43": 167,
+        "2026-W46": 7,
+        "2026-W47": 47,
+        "2026-W48": 25
+      }
+    },
+    "platform": {
+      "python_code_lines": 78699,
+      "python_test_functions": 857,
+      "head_commits": {
+        "platform-infrastructure": "fc062d6f13d168c34128da0d7549ac6d771f24ce",
+        "platform-security-centre": "e39ee4b9a93858079d2372e258262e8bc6afb13d",
+        "platform-memory-bridge": "43b089c8f226b22d8fce46b65e107175b3dd605e"
+      },
+      "mcp_servers": 9,
+      "mcp_tools": 172,
+      "mcp_tools_per_server": {
+        "security centre": 76,
+        "document gatekeeper": 10,
+        "conversation archive": 4,
+        "secret scanning": 4,
+        "code intelligence": 27,
+        "screen capture": 5,
+        "camera control": 10,
+        "TV control": 14,
+        "shared memory": 22
+      },
+      "memory_entries": 952,
+      "memory_entries_by_type": {
+        "feedback": 175,
+        "project": 537,
+        "reference": 223,
+        "user": 17
+      },
+      "agents_that_wrote_memory": 5,
+      "method": "python = tokei code lines of git-tracked .py files (venvs, a work copy and an archive folder excluded); tests = def test_ functions; tools = @tool decorators; memory = rows in the shared memory table (read-only role)"
+    },
+    "proof-test": {
+      "k20": {
+        "k": 20,
+        "test_judged": 1607,
+        "right": 1299,
+        "certain": 319,
+        "right_when_certain": 316,
+        "right_pct": 80.8,
+        "certain_pct": 19.9,
+        "right_when_certain_pct": 99.1,
+        "per_type": {
+          "Brev": {
+            "n": 111,
+            "right_pct": 42.3,
+            "certain": 1,
+            "certain_right": 1
+          },
+          "BrosjyreVeiledning": {
+            "n": 106,
+            "right_pct": 63.2,
+            "certain": 1,
+            "certain_right": 1
+          },
+          "Forskrift": {
+            "n": 106,
+            "right_pct": 91.5,
+            "certain": 17,
+            "certain_right": 17
+          },
+          "Horing": {
+            "n": 101,
+            "right_pct": 92.1,
+            "certain": 40,
+            "certain_right": 40
+          },
+          "Kalenderhendelse": {
+            "n": 99,
+            "right_pct": 96.0,
+            "certain": 43,
+            "certain_right": 43
+          },
+          "Kongeligresolusjon": {
+            "n": 104,
+            "right_pct": 80.8,
+            "certain": 19,
+            "certain_right": 19
+          },
+          "Konsesjon": {
+            "n": 109,
+            "right_pct": 97.2,
+            "certain": 12,
+            "certain_right": 12
+          },
+          "Nyhet": {
+            "n": 111,
+            "right_pct": 44.1,
+            "certain": 0,
+            "certain_right": 0
+          },
+          "OffisieltfraStatsrad": {
+            "n": 108,
+            "right_pct": 100.0,
+            "certain": 87,
+            "certain_right": 87
+          },
+          "Pressemelding": {
+            "n": 112,
+            "right_pct": 51.8,
+            "certain": 4,
+            "certain_right": 1
+          },
+          "Rapport": {
+            "n": 108,
+            "right_pct": 90.7,
+            "certain": 15,
+            "certain_right": 15
+          },
+          "ResponseToParliament": {
+            "n": 112,
+            "right_pct": 98.2,
+            "certain": 36,
+            "certain_right": 36
+          },
+          "Rundskriv": {
+            "n": 105,
+            "right_pct": 79.0,
+            "certain": 2,
+            "certain_right": 2
+          },
+          "Taleartikkel": {
+            "n": 108,
+            "right_pct": 95.4,
+            "certain": 27,
+            "certain_right": 27
+          },
+          "Tolkningsuttalelse": {
+            "n": 107,
+            "right_pct": 94.4,
+            "certain": 15,
+            "certain_right": 15
+          }
+        }
+      },
+      "k30": {
+        "k": 30,
+        "test_judged": 1607,
+        "right": 1302,
+        "certain": 415,
+        "right_when_certain": 410,
+        "right_pct": 81.0,
+        "certain_pct": 25.8,
+        "right_when_certain_pct": 98.8,
+        "per_type": {
+          "Brev": {
+            "n": 111,
+            "right_pct": 45.9,
+            "certain": 9,
+            "certain_right": 7
+          },
+          "BrosjyreVeiledning": {
+            "n": 106,
+            "right_pct": 65.1,
+            "certain": 3,
+            "certain_right": 3
+          },
+          "Forskrift": {
+            "n": 106,
+            "right_pct": 92.5,
+            "certain": 36,
+            "certain_right": 36
+          },
+          "Horing": {
+            "n": 101,
+            "right_pct": 91.1,
+            "certain": 50,
+            "certain_right": 50
+          },
+          "Kalenderhendelse": {
+            "n": 99,
+            "right_pct": 94.9,
+            "certain": 48,
+            "certain_right": 48
+          },
+          "Kongeligresolusjon": {
+            "n": 104,
+            "right_pct": 77.9,
+            "certain": 21,
+            "certain_right": 21
+          },
+          "Konsesjon": {
+            "n": 109,
+            "right_pct": 96.3,
+            "certain": 31,
+            "certain_right": 31
+          },
+          "Nyhet": {
+            "n": 111,
+            "right_pct": 41.4,
+            "certain": 0,
+            "certain_right": 0
+          },
+          "OffisieltfraStatsrad": {
+            "n": 108,
+            "right_pct": 100.0,
+            "certain": 94,
+            "certain_right": 94
+          },
+          "Pressemelding": {
+            "n": 112,
+            "right_pct": 56.2,
+            "certain": 3,
+            "certain_right": 0
+          },
+          "Rapport": {
+            "n": 108,
+            "right_pct": 91.7,
+            "certain": 17,
+            "certain_right": 17
+          },
+          "ResponseToParliament": {
+            "n": 112,
+            "right_pct": 99.1,
+            "certain": 52,
+            "certain_right": 52
+          },
+          "Rundskriv": {
+            "n": 105,
+            "right_pct": 76.2,
+            "certain": 5,
+            "certain_right": 5
+          },
+          "Taleartikkel": {
+            "n": 108,
+            "right_pct": 96.3,
+            "certain": 33,
+            "certain_right": 33
+          },
+          "Tolkningsuttalelse": {
+            "n": 107,
+            "right_pct": 94.4,
+            "certain": 13,
+            "certain_right": 13
+          }
+        }
+      },
+      "raw_file_sha256": {
+        "key.csv": "5556791e54316c58eccacc2791dcf3fd65b5ad13e6ac62b09ccd5afe685f8ebd",
+        "verdicts-k20.tsv": "b345afe685975f6ea9a07d9bf15ac92baa4265e4d28221f3f52690febbcf419b",
+        "verdicts-k30.tsv": "e428cb9f3c0e1d1edd05028682fcabfe958b05863afa9e60372e5722340e7cae",
+        "split.json": "e2f7f137bffdff7beef7984598c89c48c3ae01aa6f8f2305a69cefa6e0d80277"
+      },
+      "types": 15,
+      "seed": 20261113,
+      "method": "recomputed from the raw verdict files and the answer key by an independent script (not the product's scorer); results equal the product's own score files"
+    },
+    "hardware": {
+      "gpu": "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+    }
+  }
+}

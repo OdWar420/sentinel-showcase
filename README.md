@@ -1,0 +1,404 @@
+# Sentinel: local-first AI, built and run on my own hardware
+
+Sentinel is the umbrella for what I build: AI that runs on my own machine, works on my own data,
+and has to prove what it claims. Its headline product is **Sentinel Gatekeeper for Windows**, a
+document AI that runs entirely on the user's PC. Underneath it sits the Sentinel platform, where
+several AI agents share one memory under strict rules. Alongside it I build **UE5-AFP**, a
+modular pipeline that turns written ideas into Unreal Engine 5 content using local models.
+
+This repository describes **what** these systems do and **why** they are designed that way, and
+it carries the **evidence** for every number. It contains no source code.
+
+> Built with AI coding agents under my direction. I own the architecture, the rules and the
+> verification; the agents write most of the code.
+
+### ▶ The 84-second tour
+
+**[Watch the tour (MP4, with sound)](evidence/media/sentinel-tour.mp4)**: Gatekeeper, the proof
+test, the platform and UE5-AFP, narrated. The narration and the music were generated locally by
+UE5-AFP's own Game Audio module (details under [Media credits](#media-credits)).
+
+---
+
+## Evidence first: where the numbers come from
+
+Every number on this page is read from [`evidence/numbers.json`](evidence/numbers.json). That file
+was written by a collector script that counts from the live sources, not typed by hand:
+
+| Source | What was counted | Pinned to |
+|---|---|---|
+| Gatekeeper for Windows (git) | lines, tests, commits | commit `9c648e98b52e` |
+| UE5-AFP Modular (git + CI API) | lines, tests, commits, CI runs | commit `a352d9070cfe` |
+| UE5-AFP prototype (git) | commits | commit `b55666039241` |
+| Sentinel platform (git + shared memory) | Python lines, tests, tools, memory entries | commits `fc062d6f13d1`, `e39ee4b9a938`, `43b089c8f226` |
+| Proof test (raw verdict files + answer key) | every proof-test figure | SHA-256 of the raw files (in the JSON) |
+
+Collected **2026-11-27 23:55:05 UTC**. Each entry in the JSON states its counting method. The repositories
+are private; a reviewer can be given read access to check any number against the pinned commit.
+
+The proof-test figures were **recomputed from the raw verdict files and the answer key by an
+independent script**, not taken from the product's own scorer, and the two agree exactly.
+
+---
+
+## Sentinel Gatekeeper for Windows
+
+Gatekeeper sorts a person's documents into the types they define, on their own PC, with no cloud
+service involved. It started as the classifier inside the Sentinel platform (below) and was
+ported to Windows as a standalone product.
+
+- **The user decides the structure.** They build the hierarchy of document types themselves and
+  give a few examples of each. Gatekeeper never invents the categories.
+- **It reads and understands the rest.** Documents are turned into meaning vectors by a local
+  embedding model, sorted, and can be found by meaning, not just by words in the file name.
+- **"Certain" is a measured promise.** Gatekeeper only marks a document as certain when that
+  verdict has been shown to be right at least 95 % of the time. Everything else is a suggestion
+  for a person to confirm, and those answers make it better.
+- **Nothing leaves the machine.** The models, the index and the documents stay on the PC.
+
+| You build the hierarchy by hand | Then you find documents by meaning |
+|---|---|
+| ![Building the hierarchy in Gatekeeper](evidence/media/gatekeeper-build-hierarchy.gif) | ![Searching by meaning in Gatekeeper](evidence/media/gatekeeper-search-by-meaning.gif) |
+
+Full demo with narration (unlisted video): **https://youtu.be/ghmODS95XFI**
+
+### Proof test
+
+A promise like "certain means right" has to be tested against data where the right answer is
+known. The test used a public answer key: 5,824 Norwegian government documents in
+15 document types, where the type is set by the ministries themselves. Near-duplicates
+were removed before the documents were split into examples and test set (seed `20261113`), so
+the test could not cheat, and the whole run went through the real product.
+
+| Setting | Test documents | Right overall | Marked "certain" | Right when "certain" |
+|---|---|---|---|---|
+| 20 examples per type | 1,607 | 80.8 % (1,299) | 19.9 % (319) | **99.1 %** (316 of 319) |
+| 30 examples per type | 1,607 | 81.0 % (1,302) | 25.8 % (415) | **98.8 %** (410 of 415) |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="evidence/charts/proof-per-type-dark.svg">
+  <img alt="Bar chart: share sorted right per document type, 20 examples per type" src="evidence/charts/proof-per-type-light.svg">
+</picture>
+
+<details><summary>Table view of the chart</summary>
+
+| Type | Test docs | Right (20 ex.) | Certain | Right when certain |
+|---|---|---|---|---|
+| Offisielt fra statsråd | 108 | 100.0 % | 87 | 87 of 87 |
+| Svar til Stortinget | 112 | 98.2 % | 36 | 36 of 36 |
+| Konsesjon | 109 | 97.2 % | 12 | 12 of 12 |
+| Kalenderhendelse | 99 | 96.0 % | 43 | 43 of 43 |
+| Tale | 108 | 95.4 % | 27 | 27 of 27 |
+| Tolkningsuttalelse | 107 | 94.4 % | 15 | 15 of 15 |
+| Høring | 101 | 92.1 % | 40 | 40 of 40 |
+| Forskrift | 106 | 91.5 % | 17 | 17 of 17 |
+| Rapport | 108 | 90.7 % | 15 | 15 of 15 |
+| Kongelig resolusjon | 104 | 80.8 % | 19 | 19 of 19 |
+| Rundskriv | 105 | 79.0 % | 2 | 2 of 2 |
+| Brosjyre og veiledning | 106 | 63.2 % | 1 | 1 of 1 |
+| Pressemelding | 112 | 51.8 % | 4 | 1 of 4 |
+| Nyhet | 111 | 44.1 % | 0 | 0 of 0 |
+| Brev | 111 | 42.3 % | 1 | 1 of 1 |
+</details>
+
+What this does and does not show: it works on Norwegian public-sector text; it does not prove
+the result for every kind of office archive. "Certain" is meant to be rare and reliable: one
+document in four or five, right about 99 % of the time, above the 95 % it promises. The weak
+types (news versus press release, letters) are real weaknesses, and they are shown here on
+purpose. A separate simulator had to agree with the product's numbers, and it did. The test also
+found real problems (for example, one round of checks was too small ever to reach "certain"),
+and those went back into the product plan as findings.
+
+---
+
+## The Sentinel platform
+
+The platform is where the agents that build and run all of this work. It is designed around one
+idea: AI agents are useful, but they are not trusted by default.
+
+- **Shared memory for many agents.** Different AI agents (commercial and open-source) read from
+  the same long-term memory: rules, project facts, past incidents and decisions. A new session
+  starts with the context that matters instead of a blank page.
+- **One writer.** Agents can read the memory, but only one service may write to it. Every new
+  entry is validated and stamped with its author and a traceable address before it is stored.
+- **Local retrieval (RAG).** Recall is semantic search over the memory, with an embedding model
+  that runs on the local GPU.
+- **Tools over a standard protocol.** Agents act through MCP (Model Context Protocol) servers I
+  wrote: memory, document classification, code intelligence, secret scanning, screen capture,
+  device control and security operations.
+- **Security monitoring that agents can operate.** A security centre with intrusion detection,
+  antivirus, file-integrity checks, honeypots and forensics is exposed as tools, so an agent can
+  investigate an alert. Irreversible actions need my approval.
+- **Coordination.** Agents announce what they are working on and take short leases on shared
+  resources, so two agents do not edit the same thing at once.
+- **A guard in front of everything.** Agents get tools, not credentials. Direct database access
+  and reading secret files are blocked.
+
+The memory, retrieval, classification and security monitoring run locally. The coding agents
+themselves mostly use commercial models.
+
+```mermaid
+flowchart LR
+    subgraph Agents["AI agents (read-only to memory)"]
+        A1[Coding agent A]
+        A2[Coding agent B]
+        A3[Open-source agent]
+    end
+
+    CM[Commercial model APIs]
+
+    subgraph Tools["Tool servers (MCP)"]
+        T1[Memory access]
+        T2[Code intelligence]
+        T3[Secret scanning]
+        T4[Security operations]
+        T5[Document classification]
+    end
+
+    subgraph Core["Core services"]
+        GW[Write gatekeeper<br/>validate, stamp, trace]
+        MEM[(Shared memory<br/>relational + vector index)]
+        CO[Presence and leases]
+        GUARD[Policy guard]
+    end
+
+    subgraph Models["Local models on one GPU"]
+        EMB[Embedding model]
+        RR[Reranker]
+    end
+
+    subgraph Sec["Security monitoring"]
+        IDS[Intrusion detection]
+        AV[Antivirus and integrity]
+        HP[Honeypots and forensics]
+    end
+
+    Agents -->|tool calls| GUARD
+    GUARD --> Tools
+    T1 -->|semantic recall| MEM
+    T1 -->|proposed entry| GW
+    GW -->|the only write path| MEM
+    T1 --> EMB
+    T5 --> EMB
+    T5 --> RR
+    Agents --> CO
+    T4 --> Sec
+    Agents -.->|reasoning, code| CM
+```
+
+**Why it is shaped this way**
+
+- **Single writer.** If several agents of different quality could write to one memory freely,
+  it would collect duplicates, contradictions and half-true summaries. One write path gives one
+  place to validate, one audit trail and one place to fix mistakes.
+- **Read-only agents behind a guard.** An agent that can reach the database directly can also
+  damage it or read secrets.
+- **Local models for the data path.** Embedding, search and classification stay local, so the
+  data is never sent to a cloud service, and the memory and document tools keep working without
+  an internet connection.
+- **Small, separate tool servers.** Each server does one job and can be tested, restarted or
+  replaced without touching the others.
+
+A simplified view of the write path (pseudocode, not the real implementation):
+
+```text
+agent proposes entry
+  -> gatekeeper checks format and required fields
+  -> gatekeeper stamps it with its author and a traceable address
+  -> stored, with the time it was written
+  -> anything else trying to write directly is refused
+```
+
+<details><summary>Tools per server (counted)</summary>
+
+| Server | Tools |
+|---|---|
+| security centre | 76 |
+| code intelligence | 27 |
+| shared memory | 22 |
+| TV control | 14 |
+| document gatekeeper | 10 |
+| camera control | 10 |
+| screen capture | 5 |
+| conversation archive | 4 |
+| secret scanning | 4 |
+</details>
+
+---
+
+## UE5-AFP Modular: from a written idea to Unreal Engine 5 content
+
+UE5-AFP (Asset Forge Pipeline) turns a written idea into content for Unreal Engine 5: assets,
+terrain, worlds, sound and the glue that brings them into the engine. The first version was a
+prototype on Linux; the current Modular edition runs natively on Windows, with its services
+written in Rust, split into small programs that each work on their own and work well together.
+
+![UE5-AFP modules: Asset Factory, Kit Builder, UE Bridge, Terrain and World Editor](evidence/media/ue5afp-modules.gif)
+
+- **Local generative models, no network at run time.** The Asset Factory turns a text prompt or
+  an image into a UE-ready 3D asset (rigged and animated if it is a living thing) with open
+  models on the local GPU. The audio module, now being ported from the prototype, makes music,
+  speech and sound effects the same way, with each model engine run as a separate worker process
+  that the Rust service supervises. The tour video above is its work.
+- **Contracts between modules.** Modules talk through versioned, schema-checked contracts, so one
+  can be rebuilt or replaced without breaking the others.
+- **CI on my own runners.** Every push to the main branch and every pull request runs build,
+  tests, lints and browser-driven UI tests on self-hosted Linux and Windows runners.
+- **Licence and supply-chain gate.** The build checks every dependency's licence and known
+  security advisories. A licence outside the allowed list stops the build; the fix is a
+  replacement, not an exception.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="evidence/charts/ci-runs-per-day-dark.svg">
+  <img alt="Stacked bar chart: CI runs per day, passed, failed and cancelled" src="evidence/charts/ci-runs-per-day-light.svg">
+</picture>
+
+<details><summary>Table view of the chart</summary>
+
+| Day | Passed | Failed | Cancelled or other |
+|---|---|---|---|
+| 2026-11-16 | 16 | 2 | 0 |
+| 2026-11-17 | 41 | 3 | 0 |
+| 2026-11-18 | 30 | 12 | 1 |
+| 2026-11-23 | 15 | 1 | 0 |
+| 2026-11-24 | 23 | 5 | 2 |
+| 2026-11-25 | 32 | 2 | 10 |
+| 2026-11-26 | 26 | 6 | 3 |
+| 2026-11-27 | 10 | 5 | 12 |
+</details>
+
+| World Editor (3D view) | In the engine |
+|---|---|
+| ![UE5-AFP World Editor 3D view](evidence/media/ue5afp-world-editor-3d.jpg) | ![A scene in Unreal Engine 5](evidence/media/ue5afp-in-engine.gif) |
+
+Trailer, with every sound made by the Game Audio module (unlisted video): **https://youtu.be/nkVbA3AkDS4**
+
+It is in active development and private for now.
+
+---
+
+## By the numbers
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="evidence/charts/commits-per-week-dark.svg">
+  <img alt="Stacked bar chart: commits per week in three repositories" src="evidence/charts/commits-per-week-light.svg">
+</picture>
+
+**Sentinel Gatekeeper for Windows**
+
+| | |
+|---|---|
+| Hand-written Rust, lines (generated data tables excluded) | 68,101 |
+| Rust tests | 233 |
+| Commits since the project started on 2026-11-07 | 239 |
+
+**Sentinel platform**
+
+| | |
+|---|---|
+| Entries in the shared memory | 952 |
+| Different AI agents that have written to it | 5 |
+| MCP tool servers I wrote | 9 |
+| Tools across those servers | 172 |
+| Python, lines of code (memory, gatekeeper, security, tools) | 78,699 |
+| Python test functions | 857 |
+
+**UE5-AFP**
+
+| | |
+|---|---|
+| Modular edition: Rust, lines | 158,449 |
+| Modular edition: Rust tests | 1,171 |
+| Modular edition: commits since 2026-11-16 | 341 |
+| Modular edition: CI runs since 2026-11-16 (passed / failed / cancelled / other) | 257 (189 / 36 / 27 / 5) |
+| Prototype: commits since 2026-05-17 | 1,072 |
+
+**Hardware:** one workstation, one consumer GPU with 16 GB of memory.
+
+<details><summary>Commits per week, table view</summary>
+
+| ISO week | Prototype | Gatekeeper | Modular |
+|---|---|---|---|
+| 2026-W20 | 13 | 0 | 0 |
+| 2026-W21 | 29 | 0 | 0 |
+| 2026-W22 | 15 | 0 | 0 |
+| 2026-W23 | 63 | 0 | 0 |
+| 2026-W24 | 124 | 0 | 0 |
+| 2026-W25 | 85 | 0 | 0 |
+| 2026-W26 | 108 | 0 | 0 |
+| 2026-W27 | 230 | 0 | 0 |
+| 2026-W28 | 53 | 0 | 0 |
+| 2026-W29 | 7 | 0 | 0 |
+| 2026-W30 | 2 | 0 | 0 |
+| 2026-W39 | 95 | 0 | 0 |
+| 2026-W40 | 1 | 0 | 0 |
+| 2026-W41 | 1 | 0 | 0 |
+| 2026-W43 | 167 | 0 | 0 |
+| 2026-W45 | 0 | 133 | 0 |
+| 2026-W46 | 7 | 106 | 0 |
+| 2026-W47 | 47 | 0 | 112 |
+| 2026-W48 | 25 | 0 | 229 |
+</details>
+
+## Lessons learned
+
+**1. Polish is not evidence.**
+Some of my agents can run through a router to free, fast cloud models. Their output looks clean
+and confident. In a cold-start test with 18 fresh agent windows on those models, 5 answers were
+confident and wrong. One agent on the same models did well, so the harness around a model
+matters too. The lesson I kept: work from those models is a draft. Important work (security,
+configuration, anything irreversible) stays on the strongest model available, and everything is
+checked against files, logs and tests before anyone relies on it.
+
+**2. VRAM is the budget, and idle models are waste.**
+Running three local model servers at once used 12.4 of 16 GB of VRAM and about 11 GB of system
+RAM, and the workstation slowed to a crawl. Now: check free RAM and VRAM before starting a model,
+run only what the current step needs, and stop it afterwards. The embedding model unloads about
+ten seconds after its last request but stays loaded through a batch. A cold start costs time; a
+model kept loaded "just in case" costs the whole machine.
+
+**3. Only one service may write.**
+In Gatekeeper, every document passes through the same classification step, which gives it a
+traceable address and lets it shape what the system learns. A direct insert, even "just for a
+test" or "just for a demo", would skip that step, break the audit trail and quietly skew the
+learning. The shared memory follows the same rule. So the rule is absolute: not agents, not me,
+only the gatekeeper service writes. The guard proved its worth in practice: in one test an agent
+tried four times to reach the database directly or read a credentials file, and every attempt
+was blocked.
+
+**4. Measure before you promise.**
+The "certain" label in Gatekeeper became a claim only after the proof test above: a known answer
+key, near-duplicates removed, the real product, and a simulator that had to agree. The problems
+the test found were written down and fed back, not hidden.
+
+**5. Make the pipeline say no.**
+In UE5-AFP the CI does not just run tests; it refuses a dependency with the wrong licence or a
+known advisory. A rule that a machine enforces on every push holds up better than a rule people
+have to remember.
+
+**6. Never delete without a human yes.**
+Agents archive and mark things as retired; they do not delete. Hard deletion of data, memory
+entries or published content needs an explicit go from me. It is slower, and it keeps mistakes
+recoverable.
+
+## What this is not
+
+To be clear about scope: everything here runs on one workstation. CI runs on my own self-hosted
+runners, not in a cloud. I have not run any of it on Kubernetes or deployed it at a company.
+These are personal systems and products in development.
+
+## Media credits
+
+- **Tour narration:** generated locally by the speech engine in UE5-AFP's Game Audio module
+  (Qwen3-TTS, Apache-2.0). A designed voice: no real person was cloned. Every line was checked
+  against the script with a local speech-to-text model before use.
+- **Music:** generated locally by the same module (ACE-Step 1.5, MIT).
+- **Proof-test documents:** regjeringen.no, under the Norwegian Licence for Open Government Data
+  (NLOD), as stated by the site.
+- **Terrain map in the UE5-AFP clip:** map data © Kartverket, CC BY 4.0.
+- **Low-poly assets in the trailer:** Kenney, CC0.
+- In the Gatekeeper search clip, the demo folder path is masked.
+
+## Contact
+
+`[how to reach me]`
