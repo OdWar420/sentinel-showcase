@@ -1,38 +1,38 @@
 {
-  "collected_at": "2026-11-27T23:55:05+00:00",
+  "collected_at": "2026-11-28T00:44:37+00:00",
   "items": {
     "gatekeeper-win": {
       "head_commit": "9c648e98b52efa8f7e768ae5eb0e770677467d8f",
       "branch": "main",
       "commits": 239,
       "first_commit_date": "2026-11-07",
-      "rust_lines_hand_written": 68101,
-      "rust_lines_including_generated": 142308,
+      "rust_lines_hand_written": 67947,
+      "rust_lines_including_generated": 142154,
       "rust_files_hand_written": 154,
-      "rust_tests": 233,
+      "rust_tests": 232,
       "commits_per_iso_week": {
         "2026-W45": 133,
         "2026-W46": 106
       },
-      "method": "lines = physical lines of git-tracked .rs files at head_commit, generated tables (files headed 'GENERATED ... Do not edit') excluded; tests = #[test] / #[tokio::test] attributes"
+      "method": "lines = newline count of the .rs files as stored in head_commit (read with git show, not the working tree), generated tables (files headed 'GENERATED ... Do not edit') excluded; tests = #[test] / #[tokio::test] attributes"
     },
     "ue5afp-modular": {
-      "head_commit": "a352d9070cfe2b0af660b78025687081ba8f0493",
+      "head_commit": "d9758cb9026c054f4b8c241c60747b44d6763e28",
       "branch": "main",
-      "commits": 341,
+      "commits": 344,
       "first_commit_date": "2026-11-16",
-      "rust_lines": 158449,
-      "rust_files": 439,
-      "rust_tests": 1171,
+      "rust_lines": 159109,
+      "rust_files": 441,
+      "rust_tests": 1174,
       "commits_per_iso_week": {
         "2026-W47": 112,
-        "2026-W48": 229
+        "2026-W48": 232
       },
       "ci_runs": {
-        "total": 257,
-        "success": 189,
+        "total": 260,
+        "success": 190,
         "failure": 36,
-        "cancelled": 27
+        "cancelled": 28
       },
       "ci_runs_per_day": {
         "2026-11-16": {
@@ -71,13 +71,20 @@
           "other": 3
         },
         "2026-11-27": {
-          "success": 10,
+          "success": 11,
           "failure": 5,
-          "other": 12
+          "other": 11
+        },
+        "2026-11-28": {
+          "success": 0,
+          "failure": 0,
+          "other": 3
         }
       },
       "ci_first_run_date": "2026-11-16",
-      "method": "same line/test rules as gatekeeper-win (no generated tables found); CI counts from the GitHub Actions API"
+      "modules_done": 6,
+      "modules_total": 10,
+      "method": "same line/test rules as gatekeeper-win (no generated tables found); CI counts from the GitHub Actions API; modules_done = rows marked **Done** in the README status table at head_commit"
     },
     "ue5afp-prototype": {
       "head_commit": "b5566603924116a2581d75096849e2fcc45a5e6d",
@@ -106,15 +113,15 @@
       }
     },
     "platform": {
-      "python_code_lines": 78699,
+      "python_code_lines": 78677,
       "python_test_functions": 857,
       "head_commits": {
         "platform-infrastructure": "fc062d6f13d168c34128da0d7549ac6d771f24ce",
         "platform-security-centre": "e39ee4b9a93858079d2372e258262e8bc6afb13d",
         "platform-memory-bridge": "43b089c8f226b22d8fce46b65e107175b3dd605e"
       },
-      "mcp_servers": 9,
-      "mcp_tools": 172,
+      "mcp_servers": 7,
+      "mcp_tools": 148,
       "mcp_tools_per_server": {
         "security centre": 76,
         "document gatekeeper": 10,
@@ -122,9 +129,11 @@
         "secret scanning": 4,
         "code intelligence": 27,
         "screen capture": 5,
-        "camera control": 10,
-        "TV control": 14,
         "shared memory": 22
+      },
+      "mcp_servers_in_use_not_committed": {
+        "camera control": 10,
+        "TV control": 14
       },
       "memory_entries": 952,
       "memory_entries_by_type": {
@@ -134,7 +143,7 @@
         "user": 17
       },
       "agents_that_wrote_memory": 5,
-      "method": "python = tokei code lines of git-tracked .py files (venvs, a work copy and an archive folder excluded); tests = def test_ functions; tools = @tool decorators; memory = rows in the shared memory table (read-only role)"
+      "method": "python = tokei code lines of git-tracked .py files (venvs, a work copy and an archive folder excluded); tests = def test_ functions; tools = @tool decorators in the committed server files (servers in use but never committed are listed separately, counted from their files); memory = rows in the shared memory table (read-only role)"
     },
     "proof-test": {
       "k20": {
@@ -350,6 +359,22 @@
       "types": 15,
       "seed": 20261113,
       "method": "recomputed from the raw verdict files and the answer key by an independent script (not the product's scorer); results equal the product's own score files"
+    },
+    "host": {
+      "os": "Ubuntu 26.04.1 LTS",
+      "containers_running": 18,
+      "containers_healthy": 9,
+      "own_systemd_timers": 18,
+      "own_systemd_timers_active": 18,
+      "security_services_active": {
+        "suricata": true,
+        "clamav-daemon": true,
+        "clamav-freshclam": true,
+        "fail2ban": true
+      },
+      "self_hosted_ci_runners": 2,
+      "self_hosted_ci_runners_online": 2,
+      "method": "docker ps (running containers; healthy = Docker health check passing); timers = locally written .timer units in the system unit folder, and how many are active; services via systemctl is-active; runners from the GitHub Actions API"
     },
     "hardware": {
       "gpu": "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"

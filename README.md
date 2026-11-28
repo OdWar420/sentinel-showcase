@@ -6,38 +6,29 @@ document AI that runs entirely on the user's PC. Underneath it sits the Sentinel
 several AI agents share one memory under strict rules. Alongside it I build **UE5-AFP**, a
 modular pipeline that turns written ideas into Unreal Engine 5 content using local models.
 
-This repository describes **what** these systems do and **why** they are designed that way, and
-it carries the **evidence** for every number. It contains no source code.
+This repository describes **what** these systems do and **why** they are designed that way. It
+contains no source code. Every number on the page is counted from the source and pinned to a
+commit or a file hash ([how](#how-every-number-is-counted)).
 
-> Built with AI coding agents under my direction. I own the architecture, the rules and the
-> verification; the agents write most of the code.
+### How I work with AI agents
+
+AI coding agents write most of the code. My part is everything that decides whether that code is
+any good:
+
+- **Architecture and boundaries:** which component may do what, which data the products may send
+  out (none), and where agents are stopped (they get tools, never credentials).
+- **Requirements and acceptance:** what "done" means for each module, written down before it is
+  built, and checked against a checklist before I approve it.
+- **Verification:** tests, CI on my own runners, and measurements against known answers. Nothing
+  counts as working because an agent says so.
+- **Decisions an agent may not take:** deleting data, publishing anything, or changing what the
+  product promises all wait for my explicit yes.
 
 ### ▶ The 84-second tour
 
-**[Watch the tour (MP4, with sound)](evidence/media/sentinel-tour.mp4)**: Gatekeeper, the proof
+**[Watch the tour on YouTube](https://youtu.be/6zeh1fEpbxM)** (unlisted) or **[as an MP4 in this repository](evidence/media/sentinel-tour.mp4)**: Gatekeeper, the proof
 test, the platform and UE5-AFP, narrated. The narration and the music were generated locally by
 UE5-AFP's own Game Audio module (details under [Media credits](#media-credits)).
-
----
-
-## Evidence first: where the numbers come from
-
-Every number on this page is read from [`evidence/numbers.json`](evidence/numbers.json). That file
-was written by a collector script that counts from the live sources, not typed by hand:
-
-| Source | What was counted | Pinned to |
-|---|---|---|
-| Gatekeeper for Windows (git) | lines, tests, commits | commit `9c648e98b52e` |
-| UE5-AFP Modular (git + CI API) | lines, tests, commits, CI runs | commit `a352d9070cfe` |
-| UE5-AFP prototype (git) | commits | commit `b55666039241` |
-| Sentinel platform (git + shared memory) | Python lines, tests, tools, memory entries | commits `fc062d6f13d1`, `e39ee4b9a938`, `43b089c8f226` |
-| Proof test (raw verdict files + answer key) | every proof-test figure | SHA-256 of the raw files (in the JSON) |
-
-Collected **2026-11-27 23:55:05 UTC**. Each entry in the JSON states its counting method. The repositories
-are private; a reviewer can be given read access to check any number against the pinned commit.
-
-The proof-test figures were **recomputed from the raw verdict files and the answer key by an
-independent script**, not taken from the product's own scorer, and the two agree exactly.
 
 ---
 
@@ -137,54 +128,10 @@ idea: AI agents are useful, but they are not trusted by default.
 The memory, retrieval, classification and security monitoring run locally. The coding agents
 themselves mostly use commercial models.
 
-```mermaid
-flowchart LR
-    subgraph Agents["AI agents (read-only to memory)"]
-        A1[Coding agent A]
-        A2[Coding agent B]
-        A3[Open-source agent]
-    end
-
-    CM[Commercial model APIs]
-
-    subgraph Tools["Tool servers (MCP)"]
-        T1[Memory access]
-        T2[Code intelligence]
-        T3[Secret scanning]
-        T4[Security operations]
-        T5[Document classification]
-    end
-
-    subgraph Core["Core services"]
-        GW[Write gatekeeper<br/>validate, stamp, trace]
-        MEM[(Shared memory<br/>relational + vector index)]
-        CO[Presence and leases]
-        GUARD[Policy guard]
-    end
-
-    subgraph Models["Local models on one GPU"]
-        EMB[Embedding model]
-        RR[Reranker]
-    end
-
-    subgraph Sec["Security monitoring"]
-        IDS[Intrusion detection]
-        AV[Antivirus and integrity]
-        HP[Honeypots and forensics]
-    end
-
-    Agents -->|tool calls| GUARD
-    GUARD --> Tools
-    T1 -->|semantic recall| MEM
-    T1 -->|proposed entry| GW
-    GW -->|the only write path| MEM
-    T1 --> EMB
-    T5 --> EMB
-    T5 --> RR
-    Agents --> CO
-    T4 --> Sec
-    Agents -.->|reasoning, code| CM
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="evidence/charts/architecture-dark.svg">
+  <img alt="Architecture: agents behind a policy guard use MCP tool servers; only the write gatekeeper writes to the shared memory; local embedding and reranker models; security monitoring" src="evidence/charts/architecture-light.svg">
+</picture>
 
 **Why it is shaped this way**
 
@@ -216,13 +163,29 @@ agent proposes entry
 | security centre | 76 |
 | code intelligence | 27 |
 | shared memory | 22 |
-| TV control | 14 |
 | document gatekeeper | 10 |
-| camera control | 10 |
 | screen capture | 5 |
 | conversation archive | 4 |
 | secret scanning | 4 |
+
+In use but not yet committed, so not counted above: camera control (10 tools), TV control (14 tools).
 </details>
+
+---
+
+## Runs on Linux, in containers
+
+The platform runs on Ubuntu 26.04.1 LTS (under WSL2 on the workstation), operated like a small server:
+
+- **18 containers running**, 9 of them with a Docker health check that
+  reports healthy: the shared memory's database, sandboxed workspaces for agents, a self-hosted
+  git server, a container registry and more.
+- **18 scheduled jobs that I wrote as systemd timers (18 active):** self-checks of the
+  shared memory, nightly maintenance, backups and watchdogs.
+- **Security services:** intrusion detection, antivirus with signature updates, and fail2ban,
+  all running as system services (4 of 4 active at collection time).
+- **2 self-hosted CI runners** (Linux and Windows, 2 online) that build and test
+  UE5-AFP on every push.
 
 ---
 
@@ -264,16 +227,40 @@ written in Rust, split into small programs that each work on their own and work 
 | 2026-11-24 | 23 | 5 | 2 |
 | 2026-11-25 | 32 | 2 | 10 |
 | 2026-11-26 | 26 | 6 | 3 |
-| 2026-11-27 | 10 | 5 | 12 |
+| 2026-11-27 | 11 | 5 | 11 |
+| 2026-11-28 | 0 | 0 | 3 |
 </details>
 
 | World Editor (3D view) | In the engine |
 |---|---|
 | ![UE5-AFP World Editor 3D view](evidence/media/ue5afp-world-editor-3d.jpg) | ![A scene in Unreal Engine 5](evidence/media/ue5afp-in-engine.gif) |
 
-Trailer, with every sound made by the Game Audio module (unlisted video): **https://youtu.be/nkVbA3AkDS4**
+Trailer, with every sound made by the Game Audio module (unlisted video; its numbers come from the same collection as this page): **https://youtu.be/noQGN7hLp5o**
 
 It is in active development and private for now.
+
+---
+
+## How every number is counted
+
+Every number on this page is read from [`evidence/numbers.json`](evidence/numbers.json). That file
+was written by a collector script that counts from the live sources, not typed by hand. Lines and
+tests are read from the files **as stored in the pinned commit**, so uncommitted work is never counted:
+
+| Source | What was counted | Pinned to |
+|---|---|---|
+| Gatekeeper for Windows (git) | lines, tests, commits | commit `9c648e98b52e` |
+| UE5-AFP Modular (git + CI API) | lines, tests, commits, CI runs | commit `d9758cb9026c` |
+| UE5-AFP prototype (git) | commits | commit `b55666039241` |
+| Sentinel platform (git + shared memory) | Python lines, tests, tools, memory entries | commits `fc062d6f13d1`, `e39ee4b9a938`, `43b089c8f226` |
+| The host (Docker, systemd, CI API) | containers, scheduled jobs, services, runners | live snapshot at collection time |
+| Proof test (raw verdict files + answer key) | every proof-test figure | SHA-256 of the raw files (in the JSON) |
+
+Collected **2026-11-28 00:44:37 UTC**. Each entry in the JSON states its counting method. The repositories
+are private; a reviewer can be given read access to check any number against the pinned commit.
+
+The proof-test figures were **recomputed from the raw verdict files and the answer key by an
+independent script**, not taken from the product's own scorer, and the two agree exactly.
 
 ---
 
@@ -288,8 +275,8 @@ It is in active development and private for now.
 
 | | |
 |---|---|
-| Hand-written Rust, lines (generated data tables excluded) | 68,101 |
-| Rust tests | 233 |
+| Hand-written Rust, lines (generated data tables excluded) | 67,947 |
+| Rust tests | 232 |
 | Commits since the project started on 2026-11-07 | 239 |
 
 **Sentinel platform**
@@ -298,20 +285,28 @@ It is in active development and private for now.
 |---|---|
 | Entries in the shared memory | 952 |
 | Different AI agents that have written to it | 5 |
-| MCP tool servers I wrote | 9 |
-| Tools across those servers | 172 |
-| Python, lines of code (memory, gatekeeper, security, tools) | 78,699 |
+| MCP tool servers I wrote (committed) | 7 |
+| Tools across those servers | 148 |
+| Python, lines of code (memory, gatekeeper, security, tools) | 78,677 |
 | Python test functions | 857 |
 
 **UE5-AFP**
 
 | | |
 |---|---|
-| Modular edition: Rust, lines | 158,449 |
-| Modular edition: Rust tests | 1,171 |
-| Modular edition: commits since 2026-11-16 | 341 |
-| Modular edition: CI runs since 2026-11-16 (passed / failed / cancelled / other) | 257 (189 / 36 / 27 / 5) |
+| Modular edition: Rust, lines | 159,109 |
+| Modular edition: Rust tests | 1,174 |
+| Modular edition: commits since 2026-11-16 | 344 |
+| Modular edition: CI runs since 2026-11-16 (passed / failed / cancelled / other) | 260 (190 / 36 / 28 / 6) |
 | Prototype: commits since 2026-05-17 | 1,072 |
+
+**The host**
+
+| | |
+|---|---|
+| Containers running (healthy by health check) | 18 (9) |
+| Scheduled systemd jobs I wrote (active) | 18 (18) |
+| Self-hosted CI runners online | 2 of 2 |
 
 **Hardware:** one workstation, one consumer GPU with 16 GB of memory.
 
@@ -337,7 +332,7 @@ It is in active development and private for now.
 | 2026-W45 | 0 | 133 | 0 |
 | 2026-W46 | 7 | 106 | 0 |
 | 2026-W47 | 47 | 0 | 112 |
-| 2026-W48 | 25 | 0 | 229 |
+| 2026-W48 | 25 | 0 | 232 |
 </details>
 
 ## Lessons learned
