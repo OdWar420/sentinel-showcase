@@ -235,8 +235,6 @@ written in Rust, split into small programs that each work on their own and work 
 |---|---|
 | ![UE5-AFP World Editor 3D view](evidence/media/ue5afp-world-editor-3d.jpg) | ![A scene in Unreal Engine 5](evidence/media/ue5afp-in-engine.gif) |
 
-Trailer, with every sound made by the Game Audio module (unlisted video; its numbers come from the same collection as this page): **https://youtu.be/noQGN7hLp5o**
-
 It is in active development and private for now.
 
 ---
