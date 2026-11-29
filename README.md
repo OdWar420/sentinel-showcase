@@ -28,11 +28,12 @@ any good:
 - **Decisions an agent may not take:** deleting data, publishing anything, or changing what the
   product promises all wait for my explicit yes.
 
-### ▶ The 84-second tour
+### ▶ The 117-second tour
 
-**[Watch the tour on YouTube](https://youtu.be/6zeh1fEpbxM)** (unlisted) or **[as an MP4 in this repository](evidence/media/sentinel-tour.mp4)**: Gatekeeper, the proof
-test, the platform and UE5-AFP, narrated. The narration and the music were generated locally by
-UE5-AFP's own Game Audio module (details under [Media credits](#media-credits)).
+**[Watch the tour on YouTube](https://youtu.be/MixjrlB-G7k)** (unlisted) or **[as an MP4 in this repository](evidence/media/sentinel-tour.mp4)**: Gatekeeper, the proof
+test, the platform, BigEye, AXIOM, the smaller tools and UE5-AFP, narrated in the order of this
+page. The narration and the music were generated locally by UE5-AFP's own Audio Factory module
+(details under [Media credits](#media-credits)).
 
 ---
 
@@ -421,7 +422,7 @@ These are personal systems and products in development.
 
 ## Media credits
 
-- **Tour narration:** generated locally by the speech engine in UE5-AFP's Game Audio module
+- **Tour narration:** generated locally by the speech engine in UE5-AFP's Audio Factory module
   (Qwen3-TTS, Apache-2.0). A designed voice: no real person was cloned. Every line was checked
   against the script with a local speech-to-text model before use.
 - **Music:** generated locally by the same module (ACE-Step 1.5, MIT).
