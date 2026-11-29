@@ -1,3 +1,5 @@
+<p align="center"><img src="evidence/media/hero.jpg" alt="Illustration: documents flow into the Sentinel emblem and come out sorted into a hierarchy; AI agents share one memory with a single writer; a camera inside a house whose attempts to reach the cloud are blocked; a key and a secured chip; a low-poly mountain world with a sound wave" width="100%"></p>
+
 # Sentinel: local-first AI, built and run on my own hardware
 
 Sentinel is the umbrella for what I build: AI that runs on my own machine, works on my own data,
