@@ -8,7 +8,7 @@ document AI that runs entirely on the user's PC. Underneath it sits the Sentinel
 several AI agents share one memory under strict rules, on a Linux host I run myself.
 
 Further down, under [Also built](#also-built-because-it-did-not-exist), are the other things I have
-made, most of them public: a local-AI camera system that keeps cheap cameras off the internet, a
+built, most of them public: a local-AI camera system that keeps cheap cameras off the internet, a
 capability-secured operating system, hardware fixes, and UE5-AFP, a pipeline that turns written
 ideas into Unreal Engine 5 content.
 
@@ -63,10 +63,11 @@ Full demo with narration (unlisted video): **https://youtu.be/ghmODS95XFI**
 ### Proof test
 
 A promise like "certain means right" has to be tested against data where the right answer is
-known. The test used a public answer key: 5,824 Norwegian government documents in
+known, so I tested it against a public answer key: 5,824 Norwegian government documents in
 15 document types, where the type is set by the ministries themselves. Near-duplicates
 were removed before the documents were split into examples and test set (seed `20261113`), so
-the test could not cheat, and the whole run went through the real product.
+the product could not score by recognising near-copies, and the whole run went through the real
+product, not a shortcut around it.
 
 | Setting | Test documents | Right overall | Marked "certain" | Right when "certain" |
 |---|---|---|---|---|
@@ -105,14 +106,14 @@ document in four or five, right about 99 % of the time, above the 95 % it promis
 types (news versus press release, letters) are real weaknesses, and they are shown here on
 purpose. A separate simulator had to agree with the product's numbers, and it did. The test also
 found real problems (for example, one round of checks was too small ever to reach "certain"),
-and those went back into the product plan as findings.
+and I put those back into the product plan as findings.
 
 ---
 
 ## The Sentinel platform
 
-The platform is where the agents that build and run all of this work. It is designed around one
-idea: AI agents are useful, but they are not trusted by default.
+The platform is where the agents that help me build and run all of this work. I designed it
+around one idea: AI agents are useful, but they are not trusted by default.
 
 - **Shared memory for many agents.** Different AI agents (commercial and open-source) read from
   the same long-term memory: rules, project facts, past incidents and decisions. A new session
@@ -122,7 +123,7 @@ idea: AI agents are useful, but they are not trusted by default.
 - **Local retrieval (RAG).** Recall is semantic search over the memory, with an embedding model
   that runs on the local GPU.
 - **Tools over a standard protocol.** Agents act through MCP (Model Context Protocol) servers I
-  wrote: memory, document classification, code intelligence, secret scanning, screen capture,
+  built: memory, document classification, code intelligence, secret scanning, screen capture,
   device control and security operations.
 - **Security monitoring that agents can operate.** A security centre with intrusion detection,
   antivirus, file-integrity checks, honeypots and forensics is exposed as tools, so an agent can
@@ -182,12 +183,12 @@ In use but not yet committed, so not counted above: camera control (10 tools), T
 
 ## Runs on Linux, in containers
 
-The platform runs on Ubuntu 26.04.1 LTS (under WSL2 on the workstation), operated like a small server:
+I run the platform on Ubuntu 26.04.1 LTS (under WSL2 on my workstation) and operate it like a small server:
 
 - **18 containers running**, 9 of them with a Docker health check that
   reports healthy: the shared memory's database, sandboxed workspaces for agents, a self-hosted
   git server, a container registry and more.
-- **18 scheduled jobs that I wrote as systemd timers (18 active):** self-checks of the
+- **18 scheduled jobs that I set up as systemd timers (18 active):** self-checks of the
   shared memory, nightly maintenance, backups and watchdogs.
 - **Security services:** intrusion detection, antivirus with signature updates, and fail2ban,
   all running as system services (4 of 4 active at collection time).
@@ -212,7 +213,7 @@ tests are read from the files **as stored in the pinned commit**, so uncommitted
 | Proof test (raw verdict files + answer key) | every proof-test figure | SHA-256 of the raw files (in the JSON) |
 
 Collected **2026-11-29 20:20:05 UTC**. Each entry in the JSON states its counting method. The repositories
-are private; a reviewer can be given read access to check any number against the pinned commit.
+are private, but I can give a reviewer read access to check any number against the pinned commit.
 
 The proof-test figures were **recomputed from the raw verdict files and the answer key by an
 independent script**, not taken from the product's own scorer, and the two agree exactly.
@@ -240,7 +241,7 @@ independent script**, not taken from the product's own scorer, and the two agree
 |---|---|
 | Entries in the shared memory | 965 |
 | Different AI agents that have written to it | 5 |
-| MCP tool servers I wrote (committed) | 7 |
+| MCP tool servers I built (committed) | 7 |
 | Tools across those servers | 148 |
 | Python, lines of code (memory, gatekeeper, security, tools) | 78,677 |
 | Python test functions | 857 |
@@ -261,7 +262,7 @@ independent script**, not taken from the product's own scorer, and the two agree
 | | |
 |---|---|
 | Containers running (healthy by health check) | 18 (9) |
-| Scheduled systemd jobs I wrote (active) | 18 (18) |
+| Scheduled systemd jobs I set up (active) | 18 (18) |
 | Self-hosted CI runners online | 2 of 2 |
 
 **Hardware:** one workstation, one consumer GPU with 16 GB of memory.
@@ -293,22 +294,24 @@ independent script**, not taken from the product's own scorer, and the two agree
 
 ## Also built, because it did not exist
 
-The things below are separate from Sentinel's core. Each started with something I needed that
-nobody had made. All but UE5-AFP are public, so the code and the full write-up are one click away.
+These are separate from Sentinel's core. Each one started with a problem I could not find a good
+answer to, or an idea I wanted to test. All but UE5-AFP are public, so the code
+and the full write-up are one click away.
 
 ### Sentinel BigEye: cheap Wi-Fi cameras, kept at home, with a local brain
 
 <a href="https://github.com/sentinelarmory/bigeye-public"><img src="https://raw.githubusercontent.com/sentinelarmory/bigeye-public/main/media/banner.png" alt="Sentinel BigEye banner" width="100%"></a>
 
-Cheap pan/tilt and battery cameras only work through the vendor's app and cloud, and they try to
-reach that cloud every few seconds. BigEye puts them on a Wi-Fi network with no way out, answers
+I bought cheap pan/tilt and battery cameras for my home and found that they only work through the
+vendor's app and cloud, and that they try to reach that cloud every few seconds. So I built BigEye.
+It puts them on a Wi-Fi network with no way out, answers
 their cloud calls locally, and gives one page in the browser with live view, recording, motion and
 person detection on the local GPU, and a live count of every attempt to call home. In one real
-home, on one day, three cameras made **33,464 attempts to reach their vendors; 0 bytes left the
-house.** Old Android phones can serve as cameras, and the phone app reaches the house only through
+home (mine), on one day, three cameras made **33,464 attempts to reach their vendors; 0 bytes left
+the house.** Old Android phones can serve as cameras, and the phone app reaches the house only through
 the owner's own VPN.
 
-The same principles as Gatekeeper, applied to a network: local inference, no outbound data, and a
+It is the same thinking as Gatekeeper, applied to a network: local inference, no outbound data, and a
 measured number instead of a promise. Python, Go and Java · **58 commits** ·
 [github.com/sentinelarmory/bigeye-public](https://github.com/sentinelarmory/bigeye-public)
 
@@ -318,30 +321,32 @@ measured number instead of a promise. Python, Go and Java · **58 commits** ·
 
 <sub>Part of AXIOM's real boot log (QEMU, RISC-V 64): the capability self-tests, then an untrusted plugin that is refused every access outside its key. The full boot and test recordings are in the repository.</sub>
 
-A research operating system built from scratch around one idea: no program has any authority
-unless it was handed an unforgeable key for it. Keys can be weakened but never strengthened,
+AXIOM is a research operating system I built from scratch to test one idea: that no program
+should have any authority unless it was handed an unforgeable key for it. Keys can be weakened but never strengthened,
 revoked transitively, and sealed. It boots on emulated RISC-V 64 hardware through real firmware,
 brings up four cores, and proves each property live. Twelve milestones, each delivered with its
 own evidence: W^X memory, capability-gated system calls, zero-copy IPC where revocation survives
 the transfer, a hardware deadline watchdog, capability-bounded DMA with durability across reboots,
 and **machine-checked proofs (Verus) of the trust root's core invariants: 9 verified, 0 errors.**
-A research prototype, not a production OS. ·
+It is a research prototype, not a production OS. ·
 [github.com/OdWar420/axiom-public](https://github.com/OdWar420/axiom-public)
 
 ### Smaller tools, each fixing one real problem
+
+Each of these fixes one concrete problem that I could not find an existing fix for.
 
 | Project | The problem | What it does |
 |---|---|---|
 | [**Sentinel Warden**](https://github.com/sentinelarmory/sentinel-warden) (C, PowerShell, MIT, 23 commits) | After an ASUS update, Corsair iCUE could no longer control ASUS lighting, and iCUE has no Logitech or Razer support | Restores the ASUS priority, and adds iCUE device plugins for a Logitech mouse and a Razer keypad |
 | [**Sentinel Greenhorn**](https://github.com/sentinelarmory/greenhorn) (one batch file) | Installing WSL on Windows is harder than it should be | A single file you double-click: it walks a beginner through installing WSL 2 step by step, continues by itself after a reboot, and has a `--dry-run` that changes nothing |
 | [**YTLSBAT**](https://github.com/OdWar420/YTLSBAT) (Python) | No simple way to check a YouTube livestream chat for bot activity | Collects a live stream's chat and gives each account a suspicion score from message cadence, repetition and variety, with a command-line tool and a web view |
-| [**DMQ Server Files**](https://github.com/OdWar420/DMQ-Server-files) (archive and catalog) | Almost 30 years of Quake / Deathmatch Classic community files, much of it gone from the internet | A preserved archive of 10,758 maps (8.6 GiB) with a generated catalog of every map, author and archive entry, and the full files as a public dataset |
+| [**DMQ Server Files**](https://github.com/OdWar420/DMQ-Server-files) (archive and catalog) | Almost 30 years of Quake / Deathmatch Classic community files, much of it gone from the internet | I built the catalog and published the files: 10,758 maps (8.6 GiB), every map, author and archive entry listed, and everything downloadable as a public dataset |
 
 ### UE5-AFP Modular: from a written idea to Unreal Engine 5 content
 
 ![UE5-AFP modules: Asset Factory, Kit Builder, UE Bridge, Terrain and World Editor](evidence/media/ue5afp-modules.gif)
 
-A pipeline that turns a written idea into content for Unreal Engine 5: 3D assets from text or an
+My biggest side project: a pipeline that turns a written idea into content for Unreal Engine 5: 3D assets from text or an
 image, building kits, real Norwegian terrain, worlds, music, speech and sound effects, and finally
 a packaged Windows game. Every module is its own program, written in Rust and running natively on
 Windows with open models on the local GPU, and modules talk only through versioned, schema-checked
