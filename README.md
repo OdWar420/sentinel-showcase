@@ -431,7 +431,3 @@ These are personal systems and products in development.
 - **Terrain map in the UE5-AFP clip:** map data © Kartverket, CC BY 4.0.
 - **Low-poly assets in the trailer:** Kenney, CC0.
 - In the Gatekeeper search clip, the demo folder path is masked.
-
-## Contact
-
-`[how to reach me]`
