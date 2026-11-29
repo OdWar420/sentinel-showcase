@@ -3,8 +3,12 @@
 Sentinel is the umbrella for what I build: AI that runs on my own machine, works on my own data,
 and has to prove what it claims. Its headline product is **Sentinel Gatekeeper for Windows**, a
 document AI that runs entirely on the user's PC. Underneath it sits the Sentinel platform, where
-several AI agents share one memory under strict rules. Alongside it I build **UE5-AFP**, a
-modular pipeline that turns written ideas into Unreal Engine 5 content using local models.
+several AI agents share one memory under strict rules, on a Linux host I run myself.
+
+Further down, under [Also built](#also-built-because-it-did-not-exist), are the other things I have
+made, most of them public: a local-AI camera system that keeps cheap cameras off the internet, a
+capability-secured operating system, hardware fixes, and UE5-AFP, a pipeline that turns written
+ideas into Unreal Engine 5 content.
 
 This repository describes **what** these systems do and **why** they are designed that way. It
 contains no source code. Every number on the page is counted from the source and pinned to a
@@ -189,63 +193,6 @@ The platform runs on Ubuntu 26.04.1 LTS (under WSL2 on the workstation), operate
 
 ---
 
-## UE5-AFP Modular: from a written idea to Unreal Engine 5 content
-
-UE5-AFP (Asset Forge Pipeline) turns a written idea into content for Unreal Engine 5: assets,
-terrain, worlds, sound and the glue that brings them into the engine. The first version was a
-prototype on Linux; the current Modular edition runs natively on Windows, with its services
-written in Rust, split into small programs that each work on their own and work well together.
-
-![UE5-AFP modules: Asset Factory, Kit Builder, UE Bridge, Terrain and World Editor](evidence/media/ue5afp-modules.gif)
-
-- **Local generative models, no network at run time.** The Asset Factory turns a text prompt or
-  an image into a UE-ready 3D asset (rigged and animated if it is a living thing) with open
-  models on the local GPU. The audio module makes music, speech and sound effects the same way,
-  with each model engine run as a separate worker process that the Rust service supervises. The
-  tour video above is its work.
-- **From written idea to a packaged game.** The newest module, the Game Compiler, takes a
-  manuscript, a world and assets and builds a packaged Windows game through Unreal Engine,
-  natively, with no Linux layer. Its real builds match the prototype's output; it is technically
-  done and waiting for my own review.
-- **Contracts between modules.** Modules talk through versioned, schema-checked contracts, so one
-  can be rebuilt or replaced without breaking the others.
-- **CI on my own runners.** Every push to the main branch and every pull request runs build,
-  tests, lints and browser-driven UI tests on self-hosted Linux and Windows runners.
-- **Licence and supply-chain gate.** The build checks every dependency's licence and known
-  security advisories. A licence outside the allowed list stops the build; the fix is a
-  replacement, not an exception.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="evidence/charts/ci-runs-per-day-dark.svg">
-  <img alt="Stacked bar chart: CI runs per day, passed, failed and cancelled" src="evidence/charts/ci-runs-per-day-light.svg">
-</picture>
-
-<details><summary>Table view of the chart</summary>
-
-| Day | Passed | Failed | Cancelled or other |
-|---|---|---|---|
-| 2026-11-16 | 16 | 2 | 0 |
-| 2026-11-17 | 41 | 3 | 0 |
-| 2026-11-18 | 30 | 12 | 1 |
-| 2026-11-23 | 15 | 1 | 0 |
-| 2026-11-24 | 23 | 5 | 2 |
-| 2026-11-25 | 32 | 2 | 10 |
-| 2026-11-26 | 26 | 6 | 3 |
-| 2026-11-27 | 11 | 5 | 11 |
-| 2026-11-28 | 17 | 3 | 5 |
-| 2026-11-29 | 5 | 3 | 14 |
-</details>
-
-| World Editor (3D view) | In the engine |
-|---|---|
-| ![UE5-AFP World Editor 3D view](evidence/media/ue5afp-world-editor-3d.jpg) | ![A scene in Unreal Engine 5](evidence/media/ue5afp-in-engine.gif) |
-
-Trailer, with every sound made by the Audio Factory module (unlisted video; its numbers come from the same collection as this page): **https://youtu.be/QEW8hgS2JIw**
-
-It is in active development and private for now.
-
----
-
 ## How every number is counted
 
 Every number on this page is read from [`evidence/numbers.json`](evidence/numbers.json). That file
@@ -340,6 +287,90 @@ independent script**, not taken from the product's own scorer, and the two agree
 | 2026-W47 | 47 | 0 | 112 |
 | 2026-W48 | 33 | 0 | 276 |
 </details>
+
+## Also built, because it did not exist
+
+The things below are separate from Sentinel's core. Each started with something I needed that
+nobody had made. All but UE5-AFP are public, so the code and the full write-up are one click away.
+
+### Sentinel BigEye: cheap Wi-Fi cameras, kept at home, with a local brain
+
+<a href="https://github.com/sentinelarmory/bigeye-public"><img src="https://raw.githubusercontent.com/sentinelarmory/bigeye-public/main/media/banner.png" alt="Sentinel BigEye banner" width="100%"></a>
+
+Cheap pan/tilt and battery cameras only work through the vendor's app and cloud, and they try to
+reach that cloud every few seconds. BigEye puts them on a Wi-Fi network with no way out, answers
+their cloud calls locally, and gives one page in the browser with live view, recording, motion and
+person detection on the local GPU, and a live count of every attempt to call home. In one real
+home, on one day, three cameras made **33,464 attempts to reach their vendors; 0 bytes left the
+house.** Old Android phones can serve as cameras, and the phone app reaches the house only through
+the owner's own VPN.
+
+The same principles as Gatekeeper, applied to a network: local inference, no outbound data, and a
+measured number instead of a promise. Python, Go and Java · **58 commits** ·
+[github.com/sentinelarmory/bigeye-public](https://github.com/sentinelarmory/bigeye-public)
+
+### AXIOM OS: a capability-secured operating system for RISC-V
+
+<a href="https://github.com/OdWar420/axiom-public"><img src="evidence/media/axiom-boot-selftests.png" alt="Part of AXIOM's real boot log in QEMU: capability self-tests pass, then an untrusted plugin is refused out-of-bounds reads, writes, forged keys and use after revocation" width="100%"></a>
+
+<sub>Part of AXIOM's real boot log (QEMU, RISC-V 64): the capability self-tests, then an untrusted plugin that is refused every access outside its key. The full boot and test recordings are in the repository.</sub>
+
+A research operating system built from scratch around one idea: no program has any authority
+unless it was handed an unforgeable key for it. Keys can be weakened but never strengthened,
+revoked transitively, and sealed. It boots on emulated RISC-V 64 hardware through real firmware,
+brings up four cores, and proves each property live. Twelve milestones, each delivered with its
+own evidence: W^X memory, capability-gated system calls, zero-copy IPC where revocation survives
+the transfer, a hardware deadline watchdog, capability-bounded DMA with durability across reboots,
+and **machine-checked proofs (Verus) of the trust root's core invariants: 9 verified, 0 errors.**
+A research prototype, not a production OS. ·
+[github.com/OdWar420/axiom-public](https://github.com/OdWar420/axiom-public)
+
+### Smaller tools, each fixing one real problem
+
+| Project | The problem | What it does |
+|---|---|---|
+| [**Sentinel Warden**](https://github.com/sentinelarmory/sentinel-warden) (C, PowerShell, MIT, 23 commits) | After an ASUS update, Corsair iCUE could no longer control ASUS lighting, and iCUE has no Logitech or Razer support | Restores the ASUS priority, and adds iCUE device plugins for a Logitech mouse and a Razer keypad |
+| [**Sentinel Greenhorn**](https://github.com/sentinelarmory/greenhorn) (one batch file) | Installing WSL on Windows is harder than it should be | A single file you double-click: it walks a beginner through installing WSL 2 step by step, continues by itself after a reboot, and has a `--dry-run` that changes nothing |
+| [**YTLSBAT**](https://github.com/OdWar420/YTLSBAT) (Python) | No simple way to check a YouTube livestream chat for bot activity | Collects a live stream's chat and gives each account a suspicion score from message cadence, repetition and variety, with a command-line tool and a web view |
+| [**DMQ Server Files**](https://github.com/OdWar420/DMQ-Server-files) (archive and catalog) | Almost 30 years of Quake / Deathmatch Classic community files, much of it gone from the internet | A preserved archive of 10,758 maps (8.6 GiB) with a generated catalog of every map, author and archive entry, and the full files as a public dataset |
+
+### UE5-AFP Modular: from a written idea to Unreal Engine 5 content
+
+![UE5-AFP modules: Asset Factory, Kit Builder, UE Bridge, Terrain and World Editor](evidence/media/ue5afp-modules.gif)
+
+A pipeline that turns a written idea into content for Unreal Engine 5: 3D assets from text or an
+image, building kits, real Norwegian terrain, worlds, music, speech and sound effects, and finally
+a packaged Windows game. Every module is its own program, written in Rust and running natively on
+Windows with open models on the local GPU, and modules talk only through versioned, schema-checked
+contracts. Every push runs build, tests, lints and browser-driven UI tests on my own Linux and
+Windows runners, and the build refuses any dependency with a disallowed licence or a known security
+advisory. **7 of 10 modules are done; 237,685 lines of Rust and
+1,966 tests** at the pinned commit. Private for now.
+
+Trailer, with every sound made by the module's own Audio Factory (unlisted): **https://youtu.be/QEW8hgS2JIw**
+
+<details><summary>CI runs per day, chart and table</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="evidence/charts/ci-runs-per-day-dark.svg">
+  <img alt="Stacked bar chart: CI runs per day, passed, failed and cancelled" src="evidence/charts/ci-runs-per-day-light.svg">
+</picture>
+
+| Day | Passed | Failed | Cancelled or other |
+|---|---|---|---|
+| 2026-11-16 | 16 | 2 | 0 |
+| 2026-11-17 | 41 | 3 | 0 |
+| 2026-11-18 | 30 | 12 | 1 |
+| 2026-11-23 | 15 | 1 | 0 |
+| 2026-11-24 | 23 | 5 | 2 |
+| 2026-11-25 | 32 | 2 | 10 |
+| 2026-11-26 | 26 | 6 | 3 |
+| 2026-11-27 | 11 | 5 | 11 |
+| 2026-11-28 | 17 | 3 | 5 |
+| 2026-11-29 | 5 | 3 | 14 |
+</details>
+
+---
 
 ## Lessons learned
 
