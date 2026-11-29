@@ -2,13 +2,18 @@
 
 # Sentinel: local-first AI, built and run on my own hardware
 
+> **My role:** I am not a programmer by trade. I come up with the ideas, design the systems, set the
+> rules, decide what "done" means and check that it holds. The code is written by AI coding agents,
+> mainly Claude Code, working under those rules. This page shows what that way of working has
+> produced, and how I make sure it is right.
+
 Sentinel is the umbrella for what I build: AI that runs on my own machine, works on my own data,
 and has to prove what it claims. Its headline product is **Sentinel Gatekeeper for Windows**, a
 document AI that runs entirely on the user's PC. Underneath it sits the Sentinel platform, where
 several AI agents share one memory under strict rules, on a Linux host I run myself.
 
-Further down, under [Also built](#also-built-because-it-did-not-exist), are the other things I have
-built, most of them public: a local-AI camera system that keeps cheap cameras off the internet, a
+Further down, under [Also built](#also-built-because-it-did-not-exist), are the other projects I have
+led the same way, most of them public: a local-AI camera system that keeps cheap cameras off the internet, a
 capability-secured operating system, hardware fixes, and UE5-AFP, a pipeline that turns written
 ideas into Unreal Engine 5 content.
 
@@ -18,8 +23,8 @@ commit or a file hash ([how](#how-every-number-is-counted)).
 
 ### How I work with AI agents
 
-AI coding agents write most of the code. My part is everything that decides whether that code is
-any good:
+I work as the architect and the orchestrator; AI coding agents do the programming. My part is
+everything that decides what gets built and whether it is any good:
 
 - **Architecture and boundaries:** which component may do what, which data the products may send
   out (none), and where agents are stopped (they get tools, never credentials).
@@ -27,6 +32,8 @@ any good:
   built, and checked against a checklist before I approve it.
 - **Verification:** tests, CI on my own runners, and measurements against known answers. Nothing
   counts as working because an agent says so.
+- **Ideas and problem-solving:** when something fails, I dig into why together with the agents and decide how to fix it,
+  usually by changing the rule or the test, so the same mistake cannot happen again.
 - **Decisions an agent may not take:** deleting data, publishing anything, or changing what the
   product promises all wait for my explicit yes.
 
@@ -122,8 +129,8 @@ around one idea: AI agents are useful, but they are not trusted by default.
   entry is validated and stamped with its author and a traceable address before it is stored.
 - **Local retrieval (RAG).** Recall is semantic search over the memory, with an embedding model
   that runs on the local GPU.
-- **Tools over a standard protocol.** Agents act through MCP (Model Context Protocol) servers I
-  built: memory, document classification, code intelligence, secret scanning, screen capture,
+- **Tools over a standard protocol.** Agents act through MCP (Model Context Protocol) servers that
+  I designed and had the agents build: memory, document classification, code intelligence, secret scanning, screen capture,
   device control and security operations.
 - **Security monitoring that agents can operate.** A security centre with intrusion detection,
   antivirus, file-integrity checks, honeypots and forensics is exposed as tools, so an agent can
@@ -222,6 +229,9 @@ independent script**, not taken from the product's own scorer, and the two agree
 
 ## By the numbers
 
+These numbers measure what the agents have produced under my direction, counted from git. They
+are not lines I typed myself.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="evidence/charts/commits-per-week-dark.svg">
   <img alt="Stacked bar chart: commits per week in three repositories" src="evidence/charts/commits-per-week-light.svg">
@@ -231,7 +241,7 @@ independent script**, not taken from the product's own scorer, and the two agree
 
 | | |
 |---|---|
-| Hand-written Rust, lines (generated data tables excluded) | 67,947 |
+| Rust, lines (generated data tables excluded) | 67,947 |
 | Rust tests | 232 |
 | Commits since the project started on 2026-11-07 | 239 |
 
@@ -241,7 +251,7 @@ independent script**, not taken from the product's own scorer, and the two agree
 |---|---|
 | Entries in the shared memory | 965 |
 | Different AI agents that have written to it | 5 |
-| MCP tool servers I built (committed) | 7 |
+| MCP tool servers in the platform (committed) | 7 |
 | Tools across those servers | 148 |
 | Python, lines of code (memory, gatekeeper, security, tools) | 78,677 |
 | Python test functions | 857 |
@@ -294,8 +304,9 @@ independent script**, not taken from the product's own scorer, and the two agree
 
 ## Also built, because it did not exist
 
-These are separate from Sentinel's core. Each one started with a problem I could not find a good
-answer to, or an idea I wanted to test. All but UE5-AFP are public, so the code
+These are separate from Sentinel's core, made the same way: my idea and design, the agents'
+code. Each one started with a problem I could not find a good answer to, or an idea I wanted to
+test. All but UE5-AFP are public, so the code
 and the full write-up are one click away.
 
 ### Sentinel BigEye: cheap Wi-Fi cameras, kept at home, with a local brain
@@ -303,7 +314,7 @@ and the full write-up are one click away.
 <a href="https://github.com/sentinelarmory/bigeye-public"><img src="https://raw.githubusercontent.com/sentinelarmory/bigeye-public/main/media/banner.png" alt="Sentinel BigEye banner" width="100%"></a>
 
 I bought cheap pan/tilt and battery cameras for my home and found that they only work through the
-vendor's app and cloud, and that they try to reach that cloud every few seconds. So I built BigEye.
+vendor's app and cloud, and that they try to reach that cloud every few seconds. So I started BigEye.
 It puts them on a Wi-Fi network with no way out, answers
 their cloud calls locally, and gives one page in the browser with live view, recording, motion and
 person detection on the local GPU, and a live count of every attempt to call home. In one real
@@ -321,7 +332,7 @@ measured number instead of a promise. Python, Go and Java · **58 commits** ·
 
 <sub>Part of AXIOM's real boot log (QEMU, RISC-V 64): the capability self-tests, then an untrusted plugin that is refused every access outside its key. The full boot and test recordings are in the repository.</sub>
 
-AXIOM is a research operating system I built from scratch to test one idea: that no program
+AXIOM is a research operating system made from scratch to test an idea of mine: that no program
 should have any authority unless it was handed an unforgeable key for it. Keys can be weakened but never strengthened,
 revoked transitively, and sealed. It boots on emulated RISC-V 64 hardware through real firmware,
 brings up four cores, and proves each property live. Twelve milestones, each delivered with its
@@ -340,7 +351,7 @@ Each of these fixes one concrete problem that I could not find an existing fix f
 | [**Sentinel Warden**](https://github.com/sentinelarmory/sentinel-warden) (C, PowerShell, MIT, 23 commits) | After an ASUS update, Corsair iCUE could no longer control ASUS lighting, and iCUE has no Logitech or Razer support | Restores the ASUS priority, and adds iCUE device plugins for a Logitech mouse and a Razer keypad |
 | [**Sentinel Greenhorn**](https://github.com/sentinelarmory/greenhorn) (one batch file) | Installing WSL on Windows is harder than it should be | A single file you double-click: it walks a beginner through installing WSL 2 step by step, continues by itself after a reboot, and has a `--dry-run` that changes nothing |
 | [**YTLSBAT**](https://github.com/OdWar420/YTLSBAT) (Python) | No simple way to check a YouTube livestream chat for bot activity | Collects a live stream's chat and gives each account a suspicion score from message cadence, repetition and variety, with a command-line tool and a web view |
-| [**DMQ Server Files**](https://github.com/OdWar420/DMQ-Server-files) (archive and catalog) | Almost 30 years of Quake / Deathmatch Classic community files, much of it gone from the internet | I built the catalog and published the files: 10,758 maps (8.6 GiB), every map, author and archive entry listed, and everything downloadable as a public dataset |
+| [**DMQ Server Files**](https://github.com/OdWar420/DMQ-Server-files) (archive and catalog) | Almost 30 years of Quake / Deathmatch Classic community files, much of it gone from the internet | A catalog and a public copy of the files: 10,758 maps (8.6 GiB), every map, author and archive entry listed, and everything downloadable as a public dataset |
 
 ### UE5-AFP Modular: from a written idea to Unreal Engine 5 content
 
