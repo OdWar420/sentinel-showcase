@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-11-28T00:44:37+00:00",
+  "collected_at": "2026-11-29T20:20:05+00:00",
   "items": {
     "gatekeeper-win": {
       "head_commit": "9c648e98b52efa8f7e768ae5eb0e770677467d8f",
@@ -17,22 +17,22 @@
       "method": "lines = newline count of the .rs files as stored in head_commit (read with git show, not the working tree), generated tables (files headed 'GENERATED ... Do not edit') excluded; tests = #[test] / #[tokio::test] attributes"
     },
     "ue5afp-modular": {
-      "head_commit": "d9758cb9026c054f4b8c241c60747b44d6763e28",
+      "head_commit": "ff1c0fdd298ec906cfada285a3a8fe5df7b13dc2",
       "branch": "main",
-      "commits": 344,
+      "commits": 388,
       "first_commit_date": "2026-11-16",
-      "rust_lines": 159109,
-      "rust_files": 441,
-      "rust_tests": 1174,
+      "rust_lines": 237685,
+      "rust_files": 592,
+      "rust_tests": 1966,
       "commits_per_iso_week": {
         "2026-W47": 112,
-        "2026-W48": 232
+        "2026-W48": 276
       },
       "ci_runs": {
-        "total": 260,
-        "success": 190,
-        "failure": 36,
-        "cancelled": 28
+        "total": 304,
+        "success": 212,
+        "failure": 42,
+        "cancelled": 44
       },
       "ci_runs_per_day": {
         "2026-11-16": {
@@ -76,20 +76,25 @@
           "other": 11
         },
         "2026-11-28": {
-          "success": 0,
-          "failure": 0,
-          "other": 3
+          "success": 17,
+          "failure": 3,
+          "other": 5
+        },
+        "2026-11-29": {
+          "success": 5,
+          "failure": 3,
+          "other": 14
         }
       },
       "ci_first_run_date": "2026-11-16",
-      "modules_done": 6,
+      "modules_done": 7,
       "modules_total": 10,
       "method": "same line/test rules as gatekeeper-win (no generated tables found); CI counts from the GitHub Actions API; modules_done = rows marked **Done** in the README status table at head_commit"
     },
     "ue5afp-prototype": {
-      "head_commit": "b5566603924116a2581d75096849e2fcc45a5e6d",
+      "head_commit": "f67b6604d53d30f589c2b868a1b726e99d0fafce",
       "branch": "g1/phase0",
-      "commits": 1072,
+      "commits": 1080,
       "first_commit_date": "2026-05-17",
       "commits_per_iso_week": {
         "2026-W20": 13,
@@ -109,7 +114,7 @@
         "2026-W43": 167,
         "2026-W46": 7,
         "2026-W47": 47,
-        "2026-W48": 25
+        "2026-W48": 33
       }
     },
     "platform": {
@@ -135,11 +140,11 @@
         "camera control": 10,
         "TV control": 14
       },
-      "memory_entries": 952,
+      "memory_entries": 965,
       "memory_entries_by_type": {
-        "feedback": 175,
-        "project": 537,
-        "reference": 223,
+        "feedback": 178,
+        "project": 544,
+        "reference": 226,
         "user": 17
       },
       "agents_that_wrote_memory": 5,

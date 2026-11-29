@@ -200,9 +200,13 @@ written in Rust, split into small programs that each work on their own and work 
 
 - **Local generative models, no network at run time.** The Asset Factory turns a text prompt or
   an image into a UE-ready 3D asset (rigged and animated if it is a living thing) with open
-  models on the local GPU. The audio module, now being ported from the prototype, makes music,
-  speech and sound effects the same way, with each model engine run as a separate worker process
-  that the Rust service supervises. The tour video above is its work.
+  models on the local GPU. The audio module makes music, speech and sound effects the same way,
+  with each model engine run as a separate worker process that the Rust service supervises. The
+  tour video above is its work.
+- **From written idea to a packaged game.** The newest module, the Game Compiler, takes a
+  manuscript, a world and assets and builds a packaged Windows game through Unreal Engine,
+  natively, with no Linux layer. Its real builds match the prototype's output; it is technically
+  done and waiting for my own review.
 - **Contracts between modules.** Modules talk through versioned, schema-checked contracts, so one
   can be rebuilt or replaced without breaking the others.
 - **CI on my own runners.** Every push to the main branch and every pull request runs build,
@@ -228,12 +232,15 @@ written in Rust, split into small programs that each work on their own and work 
 | 2026-11-25 | 32 | 2 | 10 |
 | 2026-11-26 | 26 | 6 | 3 |
 | 2026-11-27 | 11 | 5 | 11 |
-| 2026-11-28 | 0 | 0 | 3 |
+| 2026-11-28 | 17 | 3 | 5 |
+| 2026-11-29 | 5 | 3 | 14 |
 </details>
 
 | World Editor (3D view) | In the engine |
 |---|---|
 | ![UE5-AFP World Editor 3D view](evidence/media/ue5afp-world-editor-3d.jpg) | ![A scene in Unreal Engine 5](evidence/media/ue5afp-in-engine.gif) |
+
+Trailer, with every sound made by the Audio Factory module (unlisted video; its numbers come from the same collection as this page): **https://youtu.be/QEW8hgS2JIw**
 
 It is in active development and private for now.
 
@@ -248,13 +255,13 @@ tests are read from the files **as stored in the pinned commit**, so uncommitted
 | Source | What was counted | Pinned to |
 |---|---|---|
 | Gatekeeper for Windows (git) | lines, tests, commits | commit `9c648e98b52e` |
-| UE5-AFP Modular (git + CI API) | lines, tests, commits, CI runs | commit `d9758cb9026c` |
-| UE5-AFP prototype (git) | commits | commit `b55666039241` |
+| UE5-AFP Modular (git + CI API) | lines, tests, commits, CI runs | commit `ff1c0fdd298e` |
+| UE5-AFP prototype (git) | commits | commit `f67b6604d53d` |
 | Sentinel platform (git + shared memory) | Python lines, tests, tools, memory entries | commits `fc062d6f13d1`, `e39ee4b9a938`, `43b089c8f226` |
 | The host (Docker, systemd, CI API) | containers, scheduled jobs, services, runners | live snapshot at collection time |
 | Proof test (raw verdict files + answer key) | every proof-test figure | SHA-256 of the raw files (in the JSON) |
 
-Collected **2026-11-28 00:44:37 UTC**. Each entry in the JSON states its counting method. The repositories
+Collected **2026-11-29 20:20:05 UTC**. Each entry in the JSON states its counting method. The repositories
 are private; a reviewer can be given read access to check any number against the pinned commit.
 
 The proof-test figures were **recomputed from the raw verdict files and the answer key by an
@@ -281,7 +288,7 @@ independent script**, not taken from the product's own scorer, and the two agree
 
 | | |
 |---|---|
-| Entries in the shared memory | 952 |
+| Entries in the shared memory | 965 |
 | Different AI agents that have written to it | 5 |
 | MCP tool servers I wrote (committed) | 7 |
 | Tools across those servers | 148 |
@@ -292,11 +299,12 @@ independent script**, not taken from the product's own scorer, and the two agree
 
 | | |
 |---|---|
-| Modular edition: Rust, lines | 159,109 |
-| Modular edition: Rust tests | 1,174 |
-| Modular edition: commits since 2026-11-16 | 344 |
-| Modular edition: CI runs since 2026-11-16 (passed / failed / cancelled / other) | 260 (190 / 36 / 28 / 6) |
-| Prototype: commits since 2026-05-17 | 1,072 |
+| Modular edition: modules done and approved (README status table) | 7 of 10 |
+| Modular edition: Rust, lines | 237,685 |
+| Modular edition: Rust tests | 1,966 |
+| Modular edition: commits since 2026-11-16 | 388 |
+| Modular edition: CI runs since 2026-11-16 (passed / failed / cancelled / other) | 304 (212 / 42 / 44 / 6) |
+| Prototype: commits since 2026-05-17 | 1,080 |
 
 **The host**
 
@@ -330,7 +338,7 @@ independent script**, not taken from the product's own scorer, and the two agree
 | 2026-W45 | 0 | 133 | 0 |
 | 2026-W46 | 7 | 106 | 0 |
 | 2026-W47 | 47 | 0 | 112 |
-| 2026-W48 | 25 | 0 | 232 |
+| 2026-W48 | 33 | 0 | 276 |
 </details>
 
 ## Lessons learned
