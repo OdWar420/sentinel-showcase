@@ -218,6 +218,7 @@ tests are read from the files **as stored in the pinned commit**, so uncommitted
 | Sentinel platform (git + shared memory) | Python lines, tests, tools, memory entries | commits `fc062d6f13d1`, `e39ee4b9a938`, `43b089c8f226` |
 | The host (Docker, systemd, CI API) | containers, scheduled jobs, services, runners | live snapshot at collection time |
 | Proof test (raw verdict files + answer key) | every proof-test figure | SHA-256 of the raw files (in the JSON) |
+| Claude Code's own statistics screen | AI agent usage (days, sessions, tokens, models) | screenshots taken 2026-11-30, shown below |
 
 Collected **2026-11-29 20:20:05 UTC**. Each entry in the JSON states its counting method. The repositories
 are private, but I can give a reviewer read access to check any number against the pinned commit.
@@ -266,6 +267,30 @@ are not lines I typed myself.
 | Modular edition: commits since 2026-11-16 | 388 |
 | Modular edition: CI runs since 2026-11-16 (passed / failed / cancelled / other) | 304 (212 / 42 / 44 / 6) |
 | Prototype: commits since 2026-05-17 | 1,080 |
+
+**How much I work with AI agents** (Claude Code's built-in statistics, all time, read on 2026-11-30)
+
+| | |
+|---|---|
+| Active days since late May 2026 | 134 of 194 |
+| Sessions | 384 |
+| Longest streak of consecutive days | 26 |
+| Tokens written by the agent (output) | 317.8 million |
+| Tokens processed in total (mostly cached context that is reused) | 96.4 billion |
+| Busiest days | about 3 billion tokens in one day |
+| Share of work on the strongest models (Opus 5.5 and Opus 4.8) | 79 % |
+| Different models used | 46 |
+
+This is my working day, not a hobby: the systems on this page were designed, specified and checked
+in these sessions. Using many models side by side is also how I know in practice where the
+strongest models are clearly better and where smaller ones fall short.
+
+<details><summary>The statistics screens (screenshots)</summary>
+
+![Claude Code statistics, overview: activity heatmap, 384 sessions, 134 of 194 active days, 96.4 billion tokens](evidence/media/claude-code-stats-overview.png)
+
+![Claude Code statistics, models: tokens per day and the share per model](evidence/media/claude-code-stats-models.png)
+</details>
 
 **The host**
 
